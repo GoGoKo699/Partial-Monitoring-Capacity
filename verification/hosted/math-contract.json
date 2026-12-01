@@ -3,7 +3,7 @@
   "expressions": [
     {
       "path": "README.md",
-      "index": 14,
+      "index": 13,
       "source_sha256": "3c571aa0f6507f9a77b26d040b7020a7eeb6809d54275d34dbd266f1a9101e88",
       "expected_text": "NED=(TB→E⊗idD)NBD.",
       "required_text": [
@@ -15,7 +15,7 @@
     },
     {
       "path": "README.md",
-      "index": 15,
+      "index": 14,
       "source_sha256": "1a164173281dbdbaa69d52f15a5b46fb1f187704f1c97c78131a4c9aad9e3a22",
       "expected_text": "Qmeas=maxρA[min{S(B),S(BD)}−S(E)].",
       "required_text": [
@@ -26,7 +26,7 @@
     },
     {
       "path": "README.md",
-      "index": 17,
+      "index": 16,
       "source_sha256": "7b312c140e67c9c3b5a2f5c737990d6ab16b5645b9e651d5d12bf85c9a9c6afd",
       "expected_text": "Qoptical(N)={g(aN)−g(bN),a>b,0,a≤b,g(x)=(x+1)log2(x+1)−xlog2x.",
       "required_text": [
@@ -125,16 +125,16 @@
     {
       "path": "science/proof_dependencies.md",
       "index": 95,
-      "source_sha256": "6433c1364926ac33c53452d6b1d871b63d06f02f666d9b2df7b46a87b51ce7ea",
-      "expected_text": "∥P+Q∥∞=1+1/d",
+      "source_sha256": "de81c0cb94818fd6761a59193354aaf8a0c3856dc61ca7c83b89d0ef0a7ef8e4",
+      "expected_text": "‖P+Q‖∞=1+1/d",
       "required_text": [
-        "∥P+Q∥∞=1+1/d"
+        "‖P+Q‖∞=1+1/d"
       ]
     },
     {
       "path": "science/capacity.md",
       "index": 3,
-      "source_sha256": "9d461b9f7c29dd10be251dfc754841530e2a01ba4aa38f3e5baeb652a9e43fa4",
+      "source_sha256": "f7d5489c74c99a4fa82ba8b031365dd317f69885e097ab46eaff5e0ca4210f8e",
       "expected_text": "(2)Qmeas=maxρA[min{S(B),S(BD)}−S(E)].",
       "required_text": [
         "(2)",
@@ -156,7 +156,7 @@
     {
       "path": "science/capacity.md",
       "index": 12,
-      "source_sha256": "968add84f80f61a47ed148c5310110402b8f3cf640df05637aa31d6ece4f0546",
+      "source_sha256": "de8326d79207d627e1f827af7cd2db187687cee723114e2bb0756f22d75b297c",
       "expected_text": "(6)Qqubit={max0≤q≤1{min[h2(aq),h2((1−b)q)]−h2(bq)},a>b,0,a≤b.",
       "required_text": [
         "(6)",
@@ -194,7 +194,7 @@
     {
       "path": "science/capacity.md",
       "index": 2,
-      "source_sha256": "93b407347a665f39c27d119f6383d0cb572f2add94a5ed16fcabb937f505bcc2",
+      "source_sha256": "f7d7c32bc3c1230436fceebcd6c481cb3bca8a06455dedad0a9d893ad8fb8f8f",
       "expected_text": "(1)NED=(TB→E⊗idD)NBD,",
       "required_text": [
         "(1)",
@@ -207,7 +207,7 @@
     {
       "path": "science/capacity.md",
       "index": 6,
-      "source_sha256": "4efa3fc9474b577bb2c105f1012bdcf331997b7dae6e4c2cd62cbae115d827b6",
+      "source_sha256": "f557d8b8d63d68712b77d6614615e8e8147e4f904897d09adc50ced10468d024",
       "expected_text": "(3)Ic(ρ,NM)=S(Bn|X)−S(En|X).",
       "required_text": [
         "(3)",
@@ -218,7 +218,7 @@
     {
       "path": "science/capacity.md",
       "index": 7,
-      "source_sha256": "6884a5f84a9a12f3919456c486bed9f7e83e3b21183de33013619f517120a63c",
+      "source_sha256": "143acbb358f381186fd6b0374f5e76e54f4c8284f22397a913df2763f221523f",
       "expected_text": "(4)Ic≤S(Bn)−S(En).",
       "required_text": [
         "(4)",
@@ -228,11 +228,31 @@
     {
       "path": "science/capacity.md",
       "index": 8,
-      "source_sha256": "05be434c180eaea6c3520dac0abf1c378a81fccd6cfb2c9bd6632561163d908f",
+      "source_sha256": "e68439721e4eb384d09db61907afd43c65755fb76612cd154860e7edd1c5a2e5",
       "expected_text": "(5)Ic≤S(BnDn)−S(En).",
       "required_text": [
         "(5)",
         "Ic≤S(BnDn)−S(En)"
+      ]
+    },
+    {
+      "path": "science/separable_helper.md",
+      "index": 6,
+      "source_sha256": "0686a05522e66641d2b216676a67ae4b6c7b82663d5a317c8e18bf621e09727d",
+      "required_text": [
+        "Qsep=Qcount",
+        "R2",
+        "Qmeas"
+      ]
+    },
+    {
+      "path": "science/separable_helper.md",
+      "index": 75,
+      "source_sha256": "1c74d1787347d154d8e2d6480e23c6151a93572a83fff428255412d995e0b0dd",
+      "required_text": [
+        "0.19382309",
+        "0.19382310",
+        "0.18621044456572"
       ]
     }
   ]

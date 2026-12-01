@@ -2,18 +2,18 @@
 
 > **Sister project:** [Optical Detector Capacity](https://github.com/GoGoKo699/Optical-Detector-Capacity) uses this project's collective optical benchmark to compare photon counting with coherent individual-mode detectors and quantify finite phase-reference resources.
 
-**Even the best predetermined individual measurements can leave quantum transmission capacity unused.**
+**Every separable measurement of the collected qubits has the same capacity ceiling as photon counting. A detector acting jointly on two uses beats that ceiling.**
 
 A lossy quantum signal reaches a receiver, an inaccessible environment and a collected
 field. A helper measures the collected field and sends only a classical record to the
-receiver. How much quantum information can that record recover, and when do joint
-measurements recover more than the best measurements made one output at a time?
+receiver. How much quantum information can that record recover, and what must
+the helper measure jointly to raise the rate?
 
 | Read next | Purpose |
 |---|---|
 | [Scientific account](science/README.md) · [Learning route](learning/README.md) | Follow the connected topic-based argument or enter through the settled learning map |
 | [Physical picture](science/physical_picture.md) · [30 milestones](research/LEARNING_MILESTONES.md) · [Preskill reading guide](research/PRESKILL_READING_MAP.md) | Follow the question through 12 background and 18 narrative targets, using one tutorial and four worked bridges |
-| [Capacity theorem](science/capacity.md) · [Exact product optimum](science/product_measurements.md) | Follow both sides of the individual-versus-collective measurement comparison |
+| [Capacity theorem](science/capacity.md) · [Separable measurements and the two-use detector](science/separable_helper.md) | Compare separable and unrestricted measurements and follow the smallest improving detector |
 | [Model and claims](science/model.md) · [Proof dependencies](science/proof_dependencies.md) | Check the resources, supporting claims and source attribution |
 | [Prior-work comparison](literature/PRIORITY_CHECK_2026-10-07.md) · [Contribution assessment](science/contribution.md) | Separate established ingredients from the measurement optimization |
 | [Sister-project bridge](science/optical_detector_bridge.md) | Connect the qubit optimum to optical detector classes and a priced local phase reference |
@@ -30,39 +30,40 @@ A memoryless isometry $`V:A\to B\otimes E\otimes D`$ divides each input into thr
 | $`D`$ | Helper | Quantum processing and measurement; a classical message only to the receiver |
 
 The sender and receiver may use arbitrary block codes. The unrestricted helper may
-store and jointly measure many collected outputs. The product benchmark permits every
-single-use POVM, with choices fixed in advance and allowed to vary between uses.
-Outcome-adaptive local measurements and general separable block POVMs are outside that
-benchmark.
+store and jointly measure many collected outputs. The separable benchmark includes
+any block POVM whose effects are positive sums of products across uses. It includes
+individual measurements with classical feedforward, including revisits.
 
 The rate is asymptotic, unconditional entanglement transmission per original channel
 use. No preshared entanglement, sender feedback, coherent helper link or postselection
 is supplied.
 
-## Counting is already the best individual measurement
+## Separable measurements and the two-use detector
 
 For qubit splitting, let $`a,b,c`$ be the received, inaccessible and collected fractions,
-with $`a+b+c=1`$. Throughout $`a>b>0,\ c>0`$, photon counting attains the largest capacity
-over all predetermined product helper POVMs and all inputs, including coherent inputs.
-The [strict-gap corollary](science/product_measurements.md#4-strict-collective-advantage-throughout-the-qubit-interior)
-establishes $`0\lt Q_{\rm prod}\lt Q_{\rm meas}`$ throughout this region, with a positive
-parameter-dependent lower bound on the difference.
+with $`a+b+c=1`$. Throughout $`a>b>0,\ c>0`$, photon counting attains the maximum
+capacity over all separable helper measurements. A fixed two-use detector
+with two entangled effects exceeds this maximum when run on the counting-optimal
+diagonal input. Two collected uses are necessary and sufficient to increase the rate.
+
+The [pointwise counting bound](science/product_measurements.md) applies after
+conditioning on each product component of a block effect. The
+[separable converse and detector proof](science/separable_helper.md) give
+the all-code bound and show why mixing the double-vacuum and double-click outcomes
+increases the rate. The detector uses coherence between zero and two collected
+photons, with a phase reference in the optical interpretation.
 
 A certified numerical illustration at $`(a,b,c)=(0.2,0.08,0.72)`$:
 
-| Helper measurement resource | Capacity, qubits/use |
+| Helper measurement resource | Qubits per original use |
 |---|---:|
-| Best predetermined individual measurements, attained by counting | $`0.18621044`$ |
-| Unrestricted joint measurements | $`0.30570954`$ |
-| Certified difference | $`0.11949910`$ |
+| Capacity over all separable measurements, attained by counting | $`0.18621044`$ |
+| Achievable rate with the two-use detector at excitation probability one half | $`0.19382309`$ |
+| Capacity over unrestricted joint measurements | $`0.30570954`$ |
 
-Both rows allow arbitrary sender/receiver block codes. A better predetermined
-single-use detector cannot close the gap anywhere in the stated interior region.
-Counting already reaches the positive-capacity boundary $`a>b`$; the collective benefit
-is a higher rate.
-The [exact product proof](science/product_measurements.md) supplies the
-optimization over all measurements. It establishes counting optimality after input
-optimization, rather than for every fixed coherent input.
+Every comparison allows arbitrary sender and receiver block codes. Counting
+already reaches the positive-capacity boundary $`a>b`$. Joint detection raises
+the rate inside that region.
 
 ## Why the capacity is exact
 
@@ -153,7 +154,7 @@ bridges then explain the extra steps:
 |---|---|
 | Measurement record | A worked counting example, the copied classical flag and the actual complement |
 | Exact unrestricted rate | The two cuts, their common input, established state-converse attribution and matching helper construction |
-| Optimal individual measurement | Arbitrary input coherence, the convex chord bound and counting saturation |
+| Qubit detector comparison | The convex chord bound, its extension to separable block measurements and a two-use detector that exceeds it |
 | Optical energy limit | Thermal entropy, the all-input converse and the order of cutoff and coding limits |
 
 The chapter supplies the common language. Original research papers retain their
@@ -163,8 +164,9 @@ tutorial. The chapter is linked, not redistributed.
 ## Boundaries and prior work
 
 The helper's quantum memory, circuit complexity, phase references and classical message
-length are unrestricted. An efficient collective helper, a finite-block implementation
-and a necessity theorem against all adaptive local strategies are not established.
+length are unrestricted. The two-use measurement fixes one improving detector. Its phase-reference
+cost, the optimal joint two-use rate and an implementation attaining unrestricted
+capacity remain open.
 The [model and claim map](science/model.md) states these boundaries precisely.
 
 Environmental assistance and collective-assistance gains have established predecessors.
@@ -182,13 +184,15 @@ python verify.py --integrity-only
 python -m unittest discover -s tests -v
 python verify.py --output-dir local-evidence-001
 python checks/certify_product_capacity.py --output local-evidence-001/product-capacity-certificate.json
+python checks/certify_two_use_detector.py --output local-evidence-001/two-use-detector-certificate.json
 ```
 
 Four preserved scientific suites contain **23 monitoring groups**: 6 threshold/counting,
 7 exact qubit rate, 6 optical audit and 4 consolidation checks. The eight infrastructure
-tests and three high-precision strict-gap regression tests are separate. The rational
-certificate encloses the example's scalar product rate
-and gap; it does not prove the analytical optimization over POVMs.
+tests and three high-precision strict-gap regression tests and the two-use certificate
+test are separate. The certificates enclose the example's counting and
+unrestricted capacities and the two-use achievable rate. The proofs establish
+the optimization over POVMs.
 
 The runner retains logs, environments, source hashes and every comparison difference
 without refreshing reference reports. [Verification policy](VERIFICATION.md) distinguishes

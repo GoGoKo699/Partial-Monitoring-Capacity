@@ -1,7 +1,7 @@
 # Model, claim hierarchy and proof dependencies
 
-The [capacity theorem](capacity.md) and [exact product optimum](product_measurements.md)
-give the unrestricted and predetermined individual-measurement rates. The
+The [capacity theorem](capacity.md) and [separable measurement theorem](separable_helper.md)
+give the unrestricted and separable helper rates. The
 [dependency record](proof_dependencies.md) supplies the established converse
 attribution, optical coding and continuous-record arguments.
 
@@ -24,12 +24,13 @@ The capacity is asymptotic entanglement transmission per original input. It is n
 | C5 | Antidegradability gives $`F_e\le(d+1)/(2d)`$ for a logical message of dimension $`d`$ on the zero-capacity side. | [Zero-side fidelity bound](proof_dependencies.md#4-boundary-cases-and-the-zero-side-fidelity-bound). | qubit |
 | C6 | Throughout $`a+b+c=1,\ a>b>0,\ c>0`$, $`0\lt Q_{\rm prod}\lt Q_{\rm meas}`$ despite arbitrary sender/receiver block coding on both sides. | [Strict-gap corollary of C1 and C7](product_measurements.md#4-strict-collective-advantage-throughout-the-qubit-interior), with a positive parameter-dependent lower bound. | Focused high-precision entropy-identity checks; separate rational certificate at $`(a,b,c)=(0.2,0.08,0.72)`$. The analytical proof supplies universal strictness. |
 | C7 | For the qubit family with $a>b>0,c>0$, photon counting attains the capacity optimized over all predetermined product helper POVMs and all inputs. | [Exact product capacity](product_measurements.md): branch determinants, convex entropy difference and a counting chord bound. | Separate exact-arithmetic certificate for the example's scalar rate and gap; the analytical proof remains a dependency. |
+| C8 | For the interior qubit family, independent counting attains the maximum capacity over all separable block POVMs. A two-use detector attains a strictly higher rate, and a one-use detector cannot. | [Separable converse and two-use detector](separable_helper.md). | Rational rate comparison at excitation probability one half. |
 
 C2 and C3 evaluate the same capacity principle. The threshold is not an assertion that the channel becomes entanglement-breaking. The fidelity ceiling is unconditional and is not the same metric as average state fidelity.
 
-The central comparison combines C1 with C7: the exact unrestricted capacity and the optimal predetermined product benchmark give a strict rate separation throughout the interior qubit region. C6 is a corollary of these two exact results; the stated parameter point is its certified numerical illustration. C3 supplies the complementary optical energy/loss law; C4 and C5 remain supporting results.
+C7 supplies the local branch bound used by C8. The separable converse combines it with contraction of total correlation after product degradation. The two-use construction then gives an explicit rate between the separable and unrestricted capacities throughout the qubit interior. C3 supplies the complementary optical energy/loss law.
 
-[The physical picture](physical_picture.md) translates the optical law into a collection requirement at a chosen target rate. This is an algebraic consequence of C3. C7 supplies the exact product benchmark for C6 and certifies the example's gap at approximately $`0.11949910`$ qubits/use. Every single-use POVM and predetermined use-varying schedule is included; outcome-adaptive local strategies and general separable block POVMs remain outside the claim. C7 is a qubit result, not an optical measurement-optimality theorem.
+[The physical picture](physical_picture.md) translates the optical law into a collection requirement at a chosen target rate. This is an algebraic consequence of C3. The one-use and two-use certificates illustrate the analytical qubit comparison at the same splitter parameters.
 
 ## Proof dependencies
 
@@ -49,9 +50,9 @@ The central comparison combines C1 with C7: the exact unrestricted capacity and 
 
 ## Scope and interpretation
 
-The results are asymptotic capacities with unrestricted helper resources. The product
-benchmark is predetermined and excludes adaptive local strategies and separable block
-POVMs. Counting optimality is after input optimization and applies to the qubit family.
+The unrestricted helper capacity leaves all measurement resources available. The qubit
+separable benchmark optimizes inputs and includes classical feedback between the helper's
+local operations. The two-use detector uses coherence across collected photon numbers.
 The optical law assumes vacuum environmental inputs and an average signal-energy bound.
 The fidelity ceiling is unconditional; no strong-converse exponent is asserted.
 

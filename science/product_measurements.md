@@ -1,6 +1,6 @@
 # Exact product-helper capacity: photon counting is optimal
 
-Photon counting attains the capacity optimized over every predetermined product helper POVM and every input in the stated qubit family. The [product-channel reduction](product_reduction.md) covers arbitrary endpoint block codes; the separate [unrestricted theorem](capacity.md) supplies the collective comparison.
+Photon counting attains the capacity optimized over every predetermined product helper POVM and every input in the stated qubit family. The [product-channel reduction](product_reduction.md) covers arbitrary endpoint block codes. The same branch inequality gives a stronger [separable-block converse](separable_helper.md), with an explicit improving two-use detector.
 
 ## Result and physical meaning
 
@@ -32,7 +32,7 @@ For $`(a,b,c)=(1/5,2/25,18/25)`$, the exact-arithmetic certificate described bel
 0.11949909857428\lt Q_{\rm meas}-Q_{\rm prod}\lt 0.11949909857432.
 ```
 
-Thus unrestricted helper processing permits about 64% more asymptotic quantum transmission than the best predetermined product measurement in this example. These are capacities per original use, not single-photon recovery probabilities. Outcome-adaptive local strategies, general separable block POVMs and the implementation cost of a collective helper remain outside the comparison.
+Thus unrestricted helper processing permits about 64% more asymptotic quantum transmission than the best predetermined product measurement in this example. These are capacities per original use, not single-photon recovery probabilities. The [separable theorem](separable_helper.md) includes local feedforward and all separable block POVMs.
 
 ## 1. Reduce every branch to one scalar
 
@@ -246,9 +246,8 @@ theorem to $`b=0`$.
 
 The corollary compares rates within the existing operational model. It does
 not change the positive-capacity boundary, supply finite-block fidelity or
-implementation guarantees, or establish necessity of coherent helper memory.
-Outcome-adaptive local strategies and general separable block POVMs remain
-outside the product benchmark. The all-POVM optimization is a qubit result.
+implementation guarantees. The [separable theorem](separable_helper.md)
+identifies the stronger measurement restriction in the same qubit model.
 
 ## 5. A small exact-arithmetic certificate
 

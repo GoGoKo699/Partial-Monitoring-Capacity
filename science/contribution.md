@@ -3,8 +3,9 @@
 The contribution combines a capacity consequence of established assistance and
 degradable-state results with a separate exact optimization over predetermined
 product helper measurements. The [dependency record](proof_dependencies.md)
-gives the converse attribution; the [exact product proof](product_measurements.md)
-supplies the measurement optimization. Environmental observation and collective
+gives the converse attribution. The [separable measurement theorem](separable_helper.md)
+extends the pointwise counting bound to arbitrary block POVMs with separable effects
+and gives a two-use detector that exceeds it. Environmental observation and collective
 assistance have established predecessors, distinguished below at their actual
 resource and proof boundaries.
 
@@ -16,11 +17,12 @@ Above that boundary, the question becomes how much rate an individual detector c
 
 | Qubit example: $(a,b,c)=(0.2,0.08,0.72)$ | Capacity, qubits/use |
 |---|---:|
-| Best predetermined product helper measurements, attained by counting | $0.18621044$ |
+| Best separable helper measurements, attained by counting | $0.18621044$ |
+| Two-use detector, achievable at excitation probability one half | $0.19382309$ |
 | Unrestricted collective helper measurements | $0.30570954$ |
 | Difference | $0.11949910$ |
 
-The approximately 64% increase illustrates the exact comparison; its size is not the novelty argument. These are asymptotic rates, not single-photon recovery probabilities. Collective processing improves the rate throughout the stated interior region; the positive-capacity boundary is unchanged. Adaptive local measurements and general separable block POVMs remain outside the product benchmark, so necessity of coherent helper memory has not been established.
+These are asymptotic rates. Photon counting attains the positive-capacity boundary, and the two-use detector proves that nonseparable effects can raise the rate throughout the qubit interior.
 
 The optical evaluation adds a complementary lesson: at fixed splitting fractions $a>b>0$, more signal energy approaches the ceiling $\log_2(a/b)$; reducing that loss can raise the ceiling. This is an exact consequence of the capacity theorem for vacuum splitting, not an independent discovery about all monitored noise. The qubit product-optimality theorem has not been proved for the optical model.
 
@@ -72,4 +74,4 @@ it does not claim priority for collective environmental assistance or counting g
 
 The capacity equality combines established finite-dimensional converse cuts, an assistance lower bound and ordinary channel coding under the specified communication resources. Its joint-register hypothesis is restrictive, though it follows from ordinary attenuation over the vacuum-splitter region $`a\ge b`$.
 
-The exact product theorem answers a further question that this synthesis alone leaves open. It closes the explanation that counting was simply a poor detector choice, throughout the stated interior qubit family. Together, the two exact optimizations separate inaccessible-loss limitations from the limitations of predetermined independent-use readout. These are asymptotic rate statements with unrestricted helper processing; they do not specify an efficient collective receiver or finite-code experimental performance.
+The one-use theorem supplies a pointwise bound for every helper effect. The extension to separable measurements uses that bound on the single-site input conditioned on the other sites' effects. Sandwiched completeness then normalizes the weights even for a general separable block POVM. The two-use witness locates the minimal joint measurement size, with its phase-reference assumption and rate proof detailed in the [detector comparison](separable_helper.md).

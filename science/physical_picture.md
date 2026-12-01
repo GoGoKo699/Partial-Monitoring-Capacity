@@ -2,7 +2,7 @@
 
 A quantum signal leaks into two places outside the receiver: a field we can collect and a field we cannot access. A helper measures the collected field and sends the receiver a classical record. The question is how much unknown quantum information can be transmitted reliably when some loss is still hidden.
 
-**The best predetermined individual measurements can still leave capacity unused.** In the positive-rate qubit regime with both kinds of loss present, photon counting maximizes the rate over every helper POVM applied separately to each collected output according to a schedule fixed in advance. Allowing unrestricted joint helper measurements can nevertheless increase the rate. The helper-to-receiver message remains classical in both cases.
+**Photon counting attains the capacity over all separable helper measurements.** In the positive-rate qubit regime with both kinds of loss present, a detector acting jointly on two collected outputs can increase the rate. The helper still sends a classical record to the receiver.
 
 ## Collecting enough loss makes transmission possible
 
@@ -28,21 +28,22 @@ The helper collects 90% of the field lost by the receiver. Without its record th
 
 ## A better individual detector cannot close the rate gap
 
-For the same qubit split, [the exact product-capacity proof](product_measurements.md) optimizes over all predetermined product helper POVMs and all inputs, including coherent inputs. Photon counting attains that maximum. The sender and receiver may use arbitrary block codes in both rows below.
+For the same qubit split, [the separable-POVM proof](separable_helper.md) optimizes over all separable helper POVMs and all inputs, including coherent inputs. The sender and receiver may use arbitrary block codes in each row below.
 
 | Helper measurement resource | Capacity, qubits/use |
 |---|---:|
-| Best predetermined product measurements, attained by counting | $0.18621044$ |
+| Best separable measurements, attained by counting | $0.18621044$ |
+| Two-use detector, achievable at excitation probability one half | $0.19382309$ |
 | Unrestricted collective measurements | $0.30570954$ |
 
 The example's exact difference is certified at about $`0.11949910`$ qubits/use.
 The [strict-gap corollary](product_measurements.md#4-strict-collective-advantage-throughout-the-qubit-interior)
 establishes $`0\lt Q_{\rm prod}\lt Q_{\rm meas}`$ throughout $`a+b+c=1,\ a>b>0,\ c>0`$.
-Counting already reaches the positive-capacity boundary $`a>b`$; the collective
-benefit is a higher rate. No better predetermined single-use detector closes this
-gap. The approximately 64% increase is its quantitative illustration.
-
-The product class includes every single-use POVM and schedules fixed in advance. It excludes measurements chosen adaptively from earlier helper outcomes and general separable block POVMs. Thus this result does not establish that coherent helper memory is necessary against all local strategies. Counting optimality is global after input optimization, rather than a claim for each fixed coherent input. No efficient measurement attaining the unrestricted optimum is supplied, and product optimality has not been established for the optical model.
+Counting already reaches the positive-capacity boundary $`a>b`$. Every increase
+in rate requires at least one effect that is nonseparable across collected uses.
+The two-use example uses an apparatus that can mix zero and two collected
+photons. Its phase-reference and gate costs are open, as is efficient attainment
+of the unrestricted optimum.
 
 ## Inaccessible optical loss also imposes an energy ceiling
 

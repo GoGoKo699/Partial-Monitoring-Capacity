@@ -140,7 +140,7 @@ This matches the upper bound without encoder knowledge of the outcome or preshar
 
 **Goal:** rule out every better predetermined single-use POVM, while still allowing arbitrary endpoint block codes.
 
-Work in the qubit regime $`a>b>0,c>0`$. Preskill's degradable-channel additivity reduces predetermined product helper measurements to a one-use optimization. Measurements may vary between uses; the sender and receiver may use arbitrary block codes. Outcome-adaptive local strategies and general separable block POVMs are outside this reduction.
+Work in the qubit regime $`a>b>0,c>0`$. Preskill's degradable-channel additivity reduces predetermined product helper measurements to a one-use optimization. Measurements may vary between uses; the sender and receiver may use arbitrary block codes. This product-channel reduction is the starting point for the separable-block argument below.
 
 For the diagonal input in Bridge 1, counting gives
 
@@ -197,6 +197,28 @@ $`0\lt Q_{\rm prod}\lt Q_{\rm meas}`$ throughout $`a+b+c=1,\ a>b>0,\ c>0`$.
 At $`(a,b,c)=(0.2,0.08,0.72)`$, the product and unrestricted capacities are approximately $`0.18621044`$ and $`0.30570954`$ qubits/use. The [rational certificate](../checks/certify_product_capacity.py) verifies the scalar rate and gap enclosures conditional on the analytical reduction; it does not certify the proof over all POVMs.
 
 **Checkpoint:** which step rules out a better individual detector, and which allows arbitrary endpoint coding? The all-input chord bound answers the first; degradable product-channel additivity answers the second.
+
+### From a single effect to a separable block
+
+Preskill's data-processing and degradability discussion also explains the new many-use
+step. For each fixed record, compare each conditional joint output with the product
+of its own marginals using relative entropy. The degrading map is a product map, so
+the receiver's total correlation is at least the inaccessible output's. The remaining
+entropy difference is bounded site by site.
+
+Take one leaf of a rank-one product refinement. Condition on every site's effect
+except the chosen site. The local chord bounds the remaining branch by the input
+posterior's weight times the local effect's vacuum matrix element. For each site,
+take a vacuum matrix element of the full POVM completeness relation to verify that
+these weights sum to one. This normalization explains why outcome dependence and
+correlated inputs leave the counting capacity unchanged.
+
+For a concrete counterpoint, compare two independent counting outcomes with
+the two signs of a superposition of double vacuum and double click. Both signs
+are recorded, and each receiver corner has a larger product of local no-click
+probabilities than the corresponding inaccessible corner. The [two-use proof](../science/separable_helper.md)
+shows how that difference raises the rate and gives a certified example.
+See milestones M23–M24 for the precise understanding targets.
 
 ## 4. The optical energy limit
 
@@ -262,7 +284,7 @@ the reference result does not modify this project's exact unrestricted theorem.
 | What are the operational permissions and exclusions? | [Model and claims](../science/model.md) |
 | Where is the complete capacity argument? | [Theorem](../science/capacity.md) |
 | Which ingredients are inherited, and how are they applied? | [Proof dependencies](../science/proof_dependencies.md) |
-| How are arbitrary helper POVMs bounded? | [Exact product capacity](../science/product_measurements.md) |
+| How are the qubit helper measurement classes separated? | [One-use bound](../science/product_measurements.md) and [separable converse and two-use detector](../science/separable_helper.md) |
 | How do the proof components form a learning route? | [Thirty milestones](LEARNING_MILESTONES.md) |
 | Why is optical counting different, and what changes when a reference is priced? | [Sister-project bridge](../science/optical_detector_bridge.md) |
 | What does the numerical evidence establish? | [Verification policy](../VERIFICATION.md) |

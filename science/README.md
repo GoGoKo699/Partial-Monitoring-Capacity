@@ -7,10 +7,9 @@ measurements of many collected outputs.
 
 The [physical picture](physical_picture.md) starts with the three output fields
 and a complete qubit example. The [model](model.md) fixes the communication
-resources, unconditional transmission task and claim domains. The proofs then
-separate two optimizations: the unrestricted helper capacity and the best
-predetermined product helper measurement. Both permit arbitrary endpoint block
-codes.
+resources, unconditional transmission task and claim domains. The proofs
+compare the unrestricted helper capacity with the exact capacity over separable
+effects, under arbitrary endpoint block codes.
 
 ## Follow the scientific argument
 
@@ -20,15 +19,15 @@ codes.
 | 2 | [Exact unrestricted capacity](capacity.md) | A joint channel identity preserves the helper's correlations and makes the established assistance lower bound exact. |
 | 3 | [Proof dependencies](proof_dependencies.md), [coarse helper records](coarse_records.md), and [complements and deficits](complements_and_deficits.md) | These retain the actual complement, general encoding ancillas, both converse cuts, continuous records and the optical energy limits. |
 | 4 | [Product-helper reduction](product_reduction.md) and [exact measurement optimum](product_measurements.md) | Degradability covers arbitrary endpoint codes; the separate determinant and convexity argument optimizes every predetermined single-use helper POVM and every input. |
-| 5 | [Strict interior comparison](product_measurements.md#4-strict-collective-advantage-throughout-the-qubit-interior) | Counting is already the best individual qubit measurement, yet the unrestricted helper rate is strictly larger throughout the stated interior region. |
+| 5 | [Separable measurements and the two-use detector](separable_helper.md) | The single-effect bound extends to every separable block measurement. A two-use detector beats optimized counting throughout the qubit interior. |
 | 6 | [Contribution and prior-work boundary](contribution.md) and [optical sister bridge](optical_detector_bridge.md) | These distinguish the inherited capacity ingredients, the qubit measurement optimization and the optical detector and apparatus questions. |
 
 The qubit comparison concerns rates above the same positive-capacity boundary.
-It does not establish necessity of coherent helper memory against adaptive local
-strategies. The optical capacity evaluates the same unrestricted principle under
-a mean signal-energy constraint; qubit counting optimality does not extend to
-optical measurements. The sister bridge identifies which result transfers and
-which input and apparatus assumptions change.
+Any qubit rate above counting requires a nonseparable helper effect across
+collected uses. The optical capacity evaluates the unrestricted principle
+under a mean signal-energy constraint. The sister bridge describes how
+coherent measurements within one optical mode can exceed counting when
+two-photon inputs are available.
 
 ## Study and check the account
 
