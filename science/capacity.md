@@ -28,7 +28,7 @@ The helper may use coherent quantum storage, arbitrary non-Gaussian operations w
 The required hypothesis is the **joint channel identity**
 
 ```math
-\mathord{\mathcal N_{ED}=(\mathcal T_{B\to E}\otimes\mathrm{id}_D)\mathcal N_{BD},}\tag{1}
+\mathrm{(1)}\qquad \mathord{\mathcal N_{ED}=(\mathcal T_{B\to E}\otimes\mathrm{id}_D)\mathcal N_{BD},}
 ```
 
 for a trace-preserving completely positive map T. This is equality on all input operators, hence with arbitrary references, not just equality on a selected ensemble. In particular, T preserves the correlations with D. Ordinary marginal degradation N_E=T N_B is insufficient.
@@ -38,7 +38,7 @@ for a trace-preserving completely positive map T. This is equality on all input 
 **Theorem.** Under (1),
 
 ```math
-\boxed{Q_{\mathrm{meas}}=\max_{\rho_A}\left[\min\{S(B),S(BD)\}-S(E)\right].}\tag{2}
+\mathrm{(2)}\qquad \boxed{Q_{\mathrm{meas}}=\max_{\rho_A}\left[\min\{S(B),S(BD)\}-S(E)\right].}
 ```
 
 Entropies are in bits and evaluated on V rho V^dagger. The minimum-cut assistance lower bound is inherited from assistance theory [SVW05, DH11]. The matching finite-dimensional upper bounds follow from the degradable-state theorem [LDS17] with register groupings RFD:B and RF:BD; common-input single-letterization gives (2). See [the explicit reduction](proof_dependencies.md).
@@ -60,7 +60,7 @@ The receiver has B^nX. A complementary output is E^nY. Tracing either copy of th
 Thus **every refined measured block channel is degradable**, not only the photon-counting channel. With a purifying reference R, its coherent information is exactly
 
 ```math
-\mathord{I_c(\rho,\mathcal N_M)=S(B^n|X)-S(E^n|X).}\tag{3}
+\mathrm{(3)}\qquad \mathord{I_c(\rho,\mathcal N_M)=S(B^n|X)-S(E^n|X).}
 ```
 
 For a coarse measurement this formula cannot generally subtract E alone: an unrefined part of the helper/environment must also be included in the complement. Refinement is a proof reduction, not permission to erase that information without consequence.
@@ -70,13 +70,13 @@ For a coarse measurement this formula cannot generally subtract E alone: an unre
 The same degrading map relates the conditional E and B states. Data processing gives I(X;E^n)<=I(X;B^n), and therefore
 
 ```math
-\mathord{I_c\le S(B^n)-S(E^n).}\tag{4}
+\mathrm{(4)}\qquad \mathord{I_c\le S(B^n)-S(E^n).}
 ```
 
 Sending BD coherently would be a stronger receiver resource. Processing that output into B^nX cannot increase coherent information, so also
 
 ```math
-\mathord{I_c\le S(B^nD^n)-S(E^n).}\tag{5}
+\mathrm{(5)}\qquad \mathord{I_c\le S(B^nD^n)-S(E^n).}
 ```
 
 For j=1,2 define D_1(rho)=S(B)-S(E) and D_2(rho)=S(BD)-S(E). Each is concave: dilate the relevant degrading map isometrically to E F and write the difference as S(F|E). Each is subadditive across uses because total correlations decrease under the product degrading map. Consequently, for rho_i the input marginals and bar-rho their average,
@@ -113,10 +113,10 @@ For
 let a be survival, b inaccessible decay, and c collected decay; a+b+c=1. When a>=b, amplitude damping B with survival b/a gives (1). When a<=b, the reverse identity makes every helper-induced channel antidegradable. Thus
 
 ```math
-\boxed{Q_{\mathrm{qubit}}=\begin{cases}
+\mathrm{(6)}\qquad \boxed{Q_{\mathrm{qubit}}=\begin{cases}
 \displaystyle\max_{0\le q\le1}\{\min[h_2(aq),h_2((1-b)q)]-h_2(bq)\},&a>b,\\
 0,&a\le b.
-\end{cases}}\tag{6}
+\end{cases}}
 ```
 
 Phase covariance and concavity justify the diagonal input diag(1-q,q). Positivity is equivalent to a>b. For exponential damping, a=1-r, b=(1-eta)r, so the threshold is r<1/(2-eta). This compares surviving and permanently lost excitation, not merely detector quality after collection.
@@ -163,11 +163,11 @@ For a passive optical splitter with vacuum at every unused input,
 and mean incident photon budget N per original mode, the result is
 
 ```math
-\boxed{Q_{\mathrm{optical}}(N)=\begin{cases}
+\mathrm{(7)}\qquad \boxed{Q_{\mathrm{optical}}(N)=\begin{cases}
 g(aN)-g(bN),&a>b,\\
 0,&a\le b,
 \end{cases}\quad
-g(x)=(x+1)\log_2(x+1)-x\log_2x.}\tag{7}
+g(x)=(x+1)\log_2(x+1)-x\log_2x.}
 ```
 
 The energy constraint is on the encoded signal averaged over the message state and channel uses, not a maximum photon number per codeword or a total apparatus-energy budget. Thermal optimality describes the **average coded input**, not an uncoded thermal signal or a nonvacuum bath.
@@ -215,12 +215,12 @@ For any fixed refined measurement on n optical outputs, define
 For a>b>0 and finite budget N,
 
 ```math
-\boxed{
+\mathrm{(8)}\qquad \boxed{
 nQ(N)-I_c
 =\underbrace{n[Q(N)-Q(\bar N)]}_{\text{unused signal energy}}
 +\underbrace{\Delta_{\mathrm{th}}}_{\text{entropy-difference deficit}}
 +\underbrace{\Delta_{\mathrm{meas}}}_{\text{measurement deficit}}.
-}\tag{8}
+}
 ```
 
 All terms are nonnegative. The identity separates deficient average inputs from deficient helper measurements. In particular, for an exact thermal product input at budget N, the finite-block coherent-information gap is exactly Delta_meas. The capacity-achieving sequence makes this gap sublinear in n. Simply collecting a more detailed photon record is not a proof that the best rate is reached.

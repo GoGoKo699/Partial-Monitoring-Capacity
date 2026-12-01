@@ -130,7 +130,7 @@ For the qubit family with $`a>b`$, the left scalar branch has
 
 For $`q\ge q_c=1/(1+a-b)`$, $`(1-b)q\ge1/2`$ and $`bq<1/2`$, so the right branch is nonincreasing. This verifies the crossover/unique-root rule, including $`b=0`$ by limits. At $`c=0`$ the two cuts are identical. At $`a=b=0,c=1`$, the receiver has a fixed quantum state plus a classical record and zero quantum capacity; no attenuation ratio is used.
 
-For $`a\le b`$, reverse joint attenuation constructs a second receiver with the same reference marginal, even for coarse records and general encoders. Applying the same outcome-dependent decoder to both gives equal logical marginals. For a maximally entangled logical input of dimension $`d`$, the two maximally entangled projectors satisfy $`\|P+Q\|_\infty=1+1/d`$, hence
+For $`a\le b`$, reverse joint attenuation constructs a second receiver with the same reference marginal, even for coarse records and general encoders. Applying the same outcome-dependent decoder to both gives equal logical marginals. For a maximally entangled logical input of dimension $`d`$, the two maximally entangled projectors satisfy $`\lVert P+Q\rVert_\infty=1+1/d`$, hence
 
 ```math
 2F_e\le1+1/d.
