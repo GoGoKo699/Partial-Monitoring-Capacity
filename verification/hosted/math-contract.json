@@ -3,7 +3,7 @@
   "expressions": [
     {
       "path": "README.md",
-      "index": 14,
+      "index": 13,
       "source_sha256": "3c571aa0f6507f9a77b26d040b7020a7eeb6809d54275d34dbd266f1a9101e88",
       "expected_text": "NED=(TB→E⊗idD)NBD.",
       "required_text": [
@@ -15,7 +15,7 @@
     },
     {
       "path": "README.md",
-      "index": 15,
+      "index": 14,
       "source_sha256": "1a164173281dbdbaa69d52f15a5b46fb1f187704f1c97c78131a4c9aad9e3a22",
       "expected_text": "Qmeas=maxρA[min{S(B),S(BD)}−S(E)].",
       "required_text": [
@@ -26,7 +26,7 @@
     },
     {
       "path": "README.md",
-      "index": 17,
+      "index": 16,
       "source_sha256": "7b312c140e67c9c3b5a2f5c737990d6ab16b5645b9e651d5d12bf85c9a9c6afd",
       "expected_text": "Qoptical(N)={g(aN)−g(bN),a>b,0,a≤b,g(x)=(x+1)log2(x+1)−xlog2x.",
       "required_text": [
@@ -233,6 +233,26 @@
       "required_text": [
         "(5)",
         "Ic≤S(BnDn)−S(En)"
+      ]
+    },
+    {
+      "path": "science/separable_helper.md",
+      "index": 6,
+      "source_sha256": "0686a05522e66641d2b216676a67ae4b6c7b82663d5a317c8e18bf621e09727d",
+      "required_text": [
+        "Qsep=Qcount",
+        "R2",
+        "Qmeas"
+      ]
+    },
+    {
+      "path": "science/separable_helper.md",
+      "index": 75,
+      "source_sha256": "1c74d1787347d154d8e2d6480e23c6151a93572a83fff428255412d995e0b0dd",
+      "required_text": [
+        "0.19382309",
+        "0.19382310",
+        "0.18621044456572"
       ]
     }
   ]

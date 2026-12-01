@@ -7,8 +7,9 @@ through the [register reduction](proof_dependencies.md). The
 [optical dependencies](proof_dependencies.md#3-optical-identity-and-photon-budget-coding)
 supply the finite-energy extension. The separate
 [exact product optimum](product_measurements.md) establishes counting
-optimality and the qubit individual-versus-collective rate comparison. Adaptive
-local strategies remain outside the product benchmark.
+optimality for product measurements. The [separable measurement theorem](separable_helper.md)
+extends the counting optimum to all separable block measurements and gives a
+two-use detector that exceeds it.
 
 ## 1. Physical question and communication model
 

@@ -1,6 +1,6 @@
 # Partial Monitoring Capacity
 
-> Quantum transmission limits when only part of the environment can be observed: exact helper-assisted capacity, an optimal predetermined product-measurement benchmark, and a vacuum optical energy law.
+> Quantum transmission limits when only part of the environment can be observed: exact helper-assisted capacity, an exact separable-measurement capacity and a minimal two-use detector, and a vacuum optical energy law.
 
 Canonical repository: https://github.com/GoGoKo699/Partial-Monitoring-Capacity
 Human-readable entry: https://github.com/GoGoKo699/Partial-Monitoring-Capacity/blob/main/README.md
@@ -10,7 +10,7 @@ Machine-readable guide: https://raw.githubusercontent.com/GoGoKo699/Partial-Moni
 
 - How much quantum information can be transmitted when a helper observes only part of the lost field and sends a classical record to the receiver?
 - When does joint-register degradation make a partial-environment assistance bound exact?
-- Can collective helper measurements outperform every predetermined individual measurement, even with arbitrary sender/receiver block coding?
+- What is the exact rate ceiling over all separable helper measurements, and what is the smallest joint detector that exceeds it?
 - Is photon counting optimal over all predetermined product helper POVMs for a qubit decay channel with inaccessible residual loss?
 - How does unobserved vacuum optical loss limit capacity under an average incident photon budget?
 - How can a reader connect quantum Shannon theory to the classical flag, complementary channel, two entropy cuts and product-measurement proof?
@@ -33,6 +33,7 @@ These raw URLs follow main. For a revision-specific assertion or verification cl
 - [Theorem](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/science/capacity.md): consolidated capacity argument and qubit/optical evaluations.
 - [Proof dependencies](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/science/proof_dependencies.md): converse attribution, continuous records, full optical identity and energy limits.
 - [Exact product capacity](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/science/product_measurements.md): all-input counting optimum, strict separation throughout the qubit interior, positive gap bound and certified numerical illustration.
+- [Separable helper measurements and two-use detector](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/science/separable_helper.md): pointwise entropy converse for separable block POVMs and an explicit two-use detector with a strictly higher qubit rate.
 - [Product-helper reduction](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/science/product_reduction.md): true flagged complement, additivity and arbitrary endpoint block codes.
 - [Proof audit](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/science/complements_and_deficits.md): refined complement, encoder ancillas and deficit identity.
 - [Claim assessment](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/science/coarse_records.md): direct converse with unresolved helper outputs and continuous records.
@@ -58,11 +59,11 @@ These raw URLs follow main. For a revision-specific assertion or verification cl
 - Predetermined product measurements include schedules that vary by use. Both the product and unrestricted benchmarks allow arbitrary endpoint block codes.
 - At (a,b,c)=(0.2,0.08,0.72), Q_product=Q_count is about 0.18621044 qubits/use, while Q_meas is about 0.30570954; the certified difference is about 0.11949910 qubits/use.
 - Counting already reaches the qubit positive-capacity boundary. The demonstrated collective advantage concerns rate, not an improved positivity threshold.
-- Counting optimality is after optimizing the input; it is not a claim about every fixed coherent input. Outcome-adaptive local strategies and general separable block POVMs are excluded.
+- The same optimized rate holds for general separable block POVMs and covers local classical feedforward and revisits. A repeatable two-use detector with two nonseparable effects exceeds it for every interior qubit split. The detector requires coherence across zero and two collected photons.
 - For vacuum optical splitting with mean incident signal energy N photons per original mode, Q(N)=g(aN)-g(bN) for a>b and is zero otherwise, where g(x)=(x+1)log2(x+1)-x log2(x).
 - For a>b>0, the optical rate approaches log2(a/b) as N grows. The constraint is average signal energy, not a maximum photon number per codeword or a total apparatus-energy budget.
 - The optical converse includes entangled non-Gaussian inputs. Finite photon cutoffs enter achievability with explicit entropy-tail control; environmental inputs remain vacuum.
-- The qubit product optimum does not establish optical counting optimality or the necessity of coherent helper memory against adaptive strategies. No efficient capacity-achieving helper or finite-block implementation is supplied.
+- The qubit result requires a nonseparable effect for any improvement over counting. The efficient implementation of an unrestricted capacity-achieving helper remains open. The optical detector theorems have their own input and detector domains.
 - The companion [two-photon bridge](https://github.com/GoGoKo699/Optical-Detector-Capacity/blob/c3582795f208bfa287d53db2458ca710cefeb6f7/science/qubit_optical_bridge.md) compares all counting codes under the same additional per-mode cutoff; it does not bound full-Fock counting at that mean energy. The [full optical laws](https://github.com/GoGoKo699/Optical-Detector-Capacity/blob/c3582795f208bfa287d53db2458ca710cefeb6f7/science/uniform_laws.md) instead use only a mean signal budget. Within-mode number coherence and cross-mode collective processing are distinct resources.
 - In the companion's energy-driven local-reference model, fixed 0<a<1, N>=1, 0<=b<=(1/2)min{a,1-a}, and bN<=1 give Q_loc_mean(N,M)=min{log2 N,max{(1/2)log2 N,log2(M+1)}}+O_a(1). Here M is average initial reference photon stock; effects commute with each local collected-plus-reference number, references are initially independent of the signal, and classical records remain unrestricted. The [sister bridge](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/science/optical_detector_bridge.md) supplies the pinned source. Prepared stock is not work, reset cost, or a claim of coherent reuse.
 
@@ -100,7 +101,7 @@ python checks/certify_product_capacity.py --output local-evidence-001/product-ca
 
 ## Interpretation and current scope
 
-The results are asymptotic capacity statements for the specified resources. The qubit product benchmark is predetermined; adaptive local strategies and general separable block POVMs are outside it. The optical law uses vacuum environmental inputs and an average signal-energy budget. Use the verification policy to distinguish analytical derivations and diagnostic reproduction.
+The results are asymptotic capacity and achievable-rate statements. The qubit separable benchmark includes adaptive local strategies. The optical law uses vacuum environmental inputs and an average signal-energy budget. Use the verification policy to distinguish analytical derivations and diagnostic reproduction.
 
 For repository changes, follow [AGENTS](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/AGENTS.md) and the [maintenance checklist](https://raw.githubusercontent.com/GoGoKo699/Partial-Monitoring-Capacity/main/.github/MAINTENANCE.md). Archive records are provenance, not current instructions. Preserve authorship, public visibility and the MIT license.
 

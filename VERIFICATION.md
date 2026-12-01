@@ -20,7 +20,7 @@ differences and their lower bounds, including cancellation-sensitive inputs near
 the boundaries. They also check the second derivative, the common product-optimal
 input and endpoint consistency. These finite safeguards do not prove universal
 strictness; the [analytical corollary](science/product_measurements.md#4-strict-collective-advantage-throughout-the-qubit-interior)
-does. Run all eleven tests with `python -m unittest discover -s tests -v`.
+does. A fourth regression test runs the two-use rate certificate. Run all twelve tests with `python -m unittest discover -s tests -v`.
 
 ## Fresh run
 
@@ -44,6 +44,22 @@ The hosted workflow runs this as a dedicated step and includes its JSON in the
 evidence artifact. Inspect the certificate alongside the four suite reports.
 Numerical agreement in those suites cannot substitute for this exact-arithmetic
 certificate.
+
+## Two-use detector certificate
+
+The [separable measurement theorem](science/separable_helper.md) gives an
+achievable two-use rate with the same splitter parameters. The following command
+retains the exact rational certificate, including the comparison against the
+optimized counting rate.
+
+```bash
+python checks/certify_two_use_detector.py --output NEW_DIRECTORY/two-use-detector-certificate.json
+```
+
+The certificate uses integer square roots for the two eigenvalues of each corner
+block and reuses the logarithm enclosures in the original counting certificate.
+The test suite runs this certificate. The numerical comparison uses one input and
+one splitter, while the proof establishes strictness throughout the qubit interior.
 
 ## Local versus hosted
 

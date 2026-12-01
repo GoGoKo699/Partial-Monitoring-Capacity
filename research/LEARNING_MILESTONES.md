@@ -4,7 +4,7 @@
 
 The central question is how a classical record from part of a lost field changes
 quantum transmission, and why collective helper measurements can outperform
-every predetermined individual measurement in the qubit model. These are
+every separable block measurement in the qubit model. These are
 project-defined understanding targets, independent of any reader's prior study.
 
 The map has **12 background/preliminaries milestones** and **18 narrative/innovation
@@ -201,21 +201,21 @@ their research attribution; they are not additional required tutorial anchors.
 - **Conceptual connection:** The theorem optimizes inputs; it does not assert counting wins at every fixed coherent input.
 - **Sources:** [Exact product proof, Section 3](../science/product_measurements.md#3-the-chord-is-bounded-by-counting-with-another-diagonal-input).
 
-### M23 — A strict collective advantage throughout the interior
+### M23 — Why separable block effects cannot beat counting
 
-- **Question:** What makes the qubit rate separation universal within its stated region?
-- **Understanding target:** Compare both unrestricted cuts with the counting objective at its common optimizing input and explain strict positivity of the difference.
-- **Dependencies and story role:** M19, M22; combine the two exact results.
-- **Conceptual connection:** The collective benefit raises rate while counting already attains the positive-capacity boundary.
-- **Sources:** [Strict-gap corollary](../science/product_measurements.md#4-strict-collective-advantage-throughout-the-qubit-interior).
+- **Question:** Why does the one-use chord still apply to arbitrary products of effects whose local factors vary from leaf to leaf?
+- **Understanding target:** Use conditional product degradation to bound coherent information by site contributions, condition each site on the other effects, and normalize its weighted contributions with the vacuum matrix element of block completeness.
+- **Dependencies and story role:** M07, M15, M21, M22; extend the counting ceiling to every separable block POVM.
+- **Conceptual connection:** Correlations affect the posterior input at each site, while completeness controls the total weight even for correlated encoder outputs.
+- **Sources:** [Separable converse](../science/separable_helper.md#every-separable-povm-obeys-the-counting-bound).
 
-### M24 — What an exact numerical certificate establishes
+### M24 — Two collected uses suffice
 
-- **Question:** Which part of the example is certified arithmetically?
-- **Understanding target:** Separate rational rate enclosures, finite diagnostic checks and the analytical optimization over all POVMs.
-- **Dependencies and story role:** M22, M23; connect the proof to reproducible evidence without confusing their roles.
-- **Conceptual connection:** A precise scalar gap illustrates a theorem but does not replace its quantifiers.
-- **Sources:** [Certificate](../checks/certify_product_capacity.py); [verification policy](../VERIFICATION.md).
+- **Question:** How does mixing the double-vacuum and double-click outcomes raise the qubit rate?
+- **Understanding target:** Compare the receiver and environment corner spectra and explain how monotonicity of their entropy correction gives strict gain at the counting-optimal input.
+- **Dependencies and story role:** M10, M19, M22, M23; show that the smallest joint measurement size suffices.
+- **Conceptual connection:** The signs retain coherence between distinct photon-number histories. The rational certificate evaluates one attainable rate and its gap to the exact separable capacity.
+- **Sources:** [Two-use detector](../science/separable_helper.md#a-two-use-detector-improves-the-rate-throughout-the-interior) and [rational certificate](../checks/certify_two_use_detector.py).
 
 ### M25 — The optical converse includes non-Gaussian codes
 
@@ -236,8 +236,8 @@ their research attribution; they are not additional required tutorial anchors.
 ### M27 — The meaning of the fixed resource comparison
 
 - **Question:** Which further conclusions are outside these exact capacities?
-- **Understanding target:** Distinguish predetermined product, adaptive local and unrestricted helper measurements, and identify unpriced helper memory, classical records and apparatus resources.
-- **Dependencies and story role:** M12, M19, M23, M26; synthesize the main project's physical scope.
+- **Understanding target:** Place predetermined product and adaptive local measurements inside the separable class, and distinguish nonseparability of the effective measurement from apparatus and phase-reference costs.
+- **Dependencies and story role:** M12, M19, M23, M24, M26; synthesize the main project's physical scope.
 - **Conceptual connection:** An exact communication rate does not by itself specify detector cost or finite-block performance.
 - **Sources:** [Model and claims](../science/model.md#scope-and-interpretation); [contribution assessment](../science/contribution.md).
 
@@ -259,7 +259,7 @@ their research attribution; they are not additional required tutorial anchors.
 
 ### M30 — Reconstruct the whole comparison
 
-- **Question:** How do the theorem, product optimum, optical law and resource extension fit together?
+- **Question:** How do the separable converse, two-use detector, optical law and resource extension fit together?
 - **Understanding target:** Trace the common communication task to each exact claim, its proof source, its input and operation domain, and its verification evidence.
 - **Dependencies and story role:** M24, M27, M28, M29; integrate the narrative phase and the project as a whole.
 - **Conceptual connection:** The same physical split supports different answers when the detector class or priced resources change.

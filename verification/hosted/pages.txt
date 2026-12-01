@@ -30,5 +30,6 @@ science/model.md
 science/optical_detector_bridge.md
 science/physical_picture.md
 science/product_measurements.md
+science/separable_helper.md
 science/product_reduction.md
 science/proof_dependencies.md
